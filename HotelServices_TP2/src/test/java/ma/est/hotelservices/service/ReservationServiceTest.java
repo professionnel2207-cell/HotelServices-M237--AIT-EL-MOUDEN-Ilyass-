@@ -163,4 +163,23 @@ class ReservationServiceTest {
         return new Demande(LocalDate.of(2027, 6, jourArrivee),
                 LocalDate.of(2027, 6, jourDepart), personnes);
     }
+
+    @Test
+    void chambreOuDemandeNullDoitLeverException() {
+        assertThrows(IllegalArgumentException.class,
+                () -> service.reserver(null, demande(5, 10, 2), "C01"));
+        assertThrows(IllegalArgumentException.class,
+                () -> service.reserver(chambre, null, "C01"));
+        assertEquals(0, service.getReservations().size());
+    }
+
+    @Test
+    void consultationAvecNouvelleInstanceStringDoitFonctionner() {
+        Reservation reservation = service.reserver(chambre, demande(5, 10, 2), "C01");
+        String idCopie = new String(reservation.getId());
+
+        Reservation resultat = service.consulter(idCopie, "C01", false);
+
+        assertSame(reservation, resultat);
+    }
 }

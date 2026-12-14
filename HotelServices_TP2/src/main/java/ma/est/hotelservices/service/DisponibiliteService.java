@@ -8,28 +8,33 @@ import ma.est.hotelservices.modele.Reservation;
 /** Vérifie si une chambre peut accepter une demande. */
 public class DisponibiliteService {
 
+    /** Indique si la chambre peut accepter la demande. */
     public boolean disponible(Chambre chambre, Demande demande,
                               List<Reservation> reservations) {
-        if (chambre == null) {
+        if (chambre == null || demande == null || !demande.datesValides()) {
             return false;
         }
-        if (demande == null) {
+        if (!capaciteValide(chambre, demande)) {
             return false;
         }
-        if (!demande.datesValides()) {
+        return !aConflit(chambre, demande, reservations);
+    }
+
+    private boolean capaciteValide(Chambre chambre, Demande demande) {
+        int personnes = demande.getNombrePersonnes();
+        return personnes > 0 && personnes <= chambre.getCapacite();
+    }
+
+    private boolean aConflit(Chambre chambre, Demande demande,
+                            List<Reservation> reservations) {
+        if (reservations == null) {
             return false;
         }
-        if (demande.getNombrePersonnes() <= 0
-                || demande.getNombrePersonnes() > chambre.getCapacite()) {
-            return false;
-        }
-        if (reservations != null) {
-            for (Reservation reservation : reservations) {
-                if (reservation.estEnConflit(chambre, demande)) {
-                    return false;
-                }
+        for (Reservation reservation : reservations) {
+            if (reservation.estEnConflit(chambre, demande)) {
+                return true;
             }
         }
-        return true;
+        return false;
     }
 }
