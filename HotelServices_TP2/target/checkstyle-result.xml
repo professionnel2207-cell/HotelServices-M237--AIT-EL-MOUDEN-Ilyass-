@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="9.3">
+<file name="C:\TP1_HotelServices\HotelServices_TP2\HotelServices_TP2\src\main\java\ma\est\hotelservices\modele\Chambre.java">
+</file>
+<file name="C:\TP1_HotelServices\HotelServices_TP2\HotelServices_TP2\src\main\java\ma\est\hotelservices\modele\Demande.java">
+</file>
+<file name="C:\TP1_HotelServices\HotelServices_TP2\HotelServices_TP2\src\main\java\ma\est\hotelservices\modele\Notification.java">
+</file>
+<file name="C:\TP1_HotelServices\HotelServices_TP2\HotelServices_TP2\src\main\java\ma\est\hotelservices\modele\Reservation.java">
+</file>
+<file name="C:\TP1_HotelServices\HotelServices_TP2\HotelServices_TP2\src\main\java\ma\est\hotelservices\modele\StatutReservation.java">
+</file>
+<file name="C:\TP1_HotelServices\HotelServices_TP2\HotelServices_TP2\src\main\java\ma\est\hotelservices\service\DisponibiliteService.java">
+<error line="11" column="5" severity="error" message="La complexité cyclomatique de la classe est de 9 alors que le maximum autorisé est de 5." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+</file>
+<file name="C:\TP1_HotelServices\HotelServices_TP2\HotelServices_TP2\src\main\java\ma\est\hotelservices\service\NotificationService.java">
+</file>
+<file name="C:\TP1_HotelServices\HotelServices_TP2\HotelServices_TP2\src\main\java\ma\est\hotelservices\service\RechercheService.java">
+<error line="12" column="5" severity="error" message="La complexité cyclomatique de la classe est de 7 alors que le maximum autorisé est de 5." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+</file>
+<file name="C:\TP1_HotelServices\HotelServices_TP2\HotelServices_TP2\src\main\java\ma\est\hotelservices\service\ReservationService.java">
+</file>
+</checkstyle>
